@@ -109,6 +109,23 @@ class AlterTableStatementTest {
 		assertEquals(expected,TestHelper.removeCR(sb).toString());
 	}
 
+    @Test
+    void alterTable_Constraint_Default_AddOne() throws Exception{
+        String filenameTestdata=    TESTDATAFOLDER+"Constraint_Default_AddOne_Testdata.sql";
+        String filenameExpecteddata=TESTDATAFOLDER+"Constraint_Default_AddOne_Expected.sql";
+        String expected=TestHelper.getCrStrippedResourceAsStringBuffer(filenameExpecteddata).toString();
+
+        SqlScript sqlScript=SqlScript.createInstance(TestHelper.getResourceAsStringBuilder(filenameTestdata));
+        StatementTokenizer statementTokenizer=sqlScript.consumeStatement();
+        Statement statement=factory.createStatement(statementTokenizer);
+        assertNotNull(statement);
+
+        SqlBlock sqlBlock=new SqlBlock();
+        statement.toSqlCharacters(sqlBlock);
+        StringBuilder sb=sqlBlock.toStringBuilder();
+        assertEquals(expected,TestHelper.removeCR(sb).toString());
+    }
+
 	@Test
 	void alterTable_Constraint_FK_AddTwo() throws Exception{
 		String filenameTestdata=	TESTDATAFOLDER+"Constraint_FK_AddTwo_Testdata.sql";

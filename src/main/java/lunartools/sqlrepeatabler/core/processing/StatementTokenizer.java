@@ -79,7 +79,7 @@ public class StatementTokenizer {
 	}
 
 	private static void stripWhiteSpaceLeft(ArrayList<SqlCharacter> characters) {
-		while(characters.get(0).isWhiteSpace()) {
+		while(characters.size()>0 && characters.get(0).isWhiteSpace()) {
 			characters.remove(0);
 		}
 	}

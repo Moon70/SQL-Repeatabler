@@ -72,8 +72,14 @@ public class AlterTableStatementFactory extends StatementFactory{
 					Token tokenReferencesColumn=statementTokenizer.nextToken();
 					AlterTableAction alterTableAction=new AddUniqueConstraintAction(tokenConstraintName,tokenReferencesColumn);
 					alterTableActions.add(alterTableAction);
+                }else if(statementTokenizer.consumeCommandIgnoreCaseAndSpace("DEFAULT")) {
+                    Token tokenDefaultValue=statementTokenizer.nextToken();
+                    statementTokenizer.nextToken();//skip FOR
+                    Token tokenReferencesColumn=statementTokenizer.nextToken();
+                    AlterTableAction alterTableAction=new AddDefaultConstraintAction(tokenConstraintName,tokenDefaultValue,tokenReferencesColumn);
+                    alterTableActions.add(alterTableAction);
 				}else {
-					throw new SqlParserException("Neither 'FOREIGN KEY' nor 'UNIQUE' keyword found",statementTokenizer.getLocation());
+					throw new SqlParserException("Unknown CONSTRAINT.",statementTokenizer.getLocation());
 				}
 			}else {
 				if(statementTokenizer.startsWithIgnoreCase("COLUMN")){
