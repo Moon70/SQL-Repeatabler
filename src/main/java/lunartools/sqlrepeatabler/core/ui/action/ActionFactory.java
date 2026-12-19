@@ -59,6 +59,7 @@ public class ActionFactory {
 		return new AbstractAction("Reset") {
 			@Override
 			public void actionPerformed(ActionEvent e) {
+				controller.clearLog();
 				controller.getModel().reset();
 			}
 		};
