@@ -16,6 +16,7 @@ public class Settings extends AbstractSettings{
 	public static final String FILE_LOADFOLDER =		"LoadFolder";
 	public static final String FILE_SAVEFOLDER =		"SaveFolder";
 
+	public static final String SAVE_FOLDER_OPTION =		"SaveFolderOption";
 	public static final String PROCESSING_ORDER =		"ProcessingOrder";
 	public static final String DIVIDERLOCATION_CONSOLE=	"DividerLocationConsole";
 	public static final String DIVIDERLOCATION_SCRIPT=	"DividerLocationScript";
@@ -45,6 +46,19 @@ public class Settings extends AbstractSettings{
 		Rectangle fixedViewBounds=SwingTools.fixScreenBounds(rectangleViewBounds, getDefaultViewSize());
 
 		return fixedViewBounds;
+	}
+
+	public SaveFolderOption getSaveFolderOption() {
+		String saveFolderOptionString=getString(SAVE_FOLDER_OPTION, SaveFolderOption.LAST_OPEN.getKey());
+		SaveFolderOption saveFolder=SaveFolderOption.fromKey(saveFolderOptionString);
+		if(saveFolder==null) {
+			return SaveFolderOption.LAST_OPEN;
+		}
+		return saveFolder;
+	}
+
+	public void setSaveFolderOption(SaveFolderOption saveFolder) {
+		setString(SAVE_FOLDER_OPTION, saveFolder.getKey());
 	}
 
 	public ProcessingOrder getProcessingOrder() {

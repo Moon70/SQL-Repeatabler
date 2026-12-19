@@ -22,6 +22,7 @@ import lunartools.sqlrepeatabler.common.model.SimpleEvents;
 import lunartools.sqlrepeatabler.core.model.SqlBlock;
 import lunartools.sqlrepeatabler.core.model.SqlScript;
 import lunartools.sqlrepeatabler.infrastructure.config.ProcessingOrder;
+import lunartools.sqlrepeatabler.infrastructure.config.SaveFolderOption;
 import lunartools.sqlrepeatabler.infrastructure.config.Settings;
 
 public class SqlRepeatablerModel implements ChangeListenerSupport{
@@ -167,6 +168,14 @@ public class SqlRepeatablerModel implements ChangeListenerSupport{
 
 	public void clearInputPanel() {
 		notifyListeners(SimpleEvents.MODEL_CLEARINPUTPANEL);
+	}
+
+	public void setSaveFolderOption(SaveFolderOption saveFolder) {
+		Settings settings=Settings.getInstance();
+		if(settings.getSaveFolderOption()!=saveFolder) {
+			logger.info(String.format("Save folder option changed: %s", saveFolder.getLabel()));
+			settings.setSaveFolderOption(saveFolder);
+		}
 	}
 
 	public void setProcessingOrder(ProcessingOrder processingOrder) {

@@ -46,7 +46,6 @@ public class InsertStatement implements Statement{
 
             boolean tokenChanged=false;
             for(int k=0;k<columnValues.length;k++) {
-                System.out.println(">"+columnValues[k]+"<");
                 if(columnValues[k].toString().equalsIgnoreCase("now()")) {
                     logger.warn(String.format("It smells like MySql! 'NOW()' is not supported in T-SQL, replaced with 'GETDATE()'. %s",columnValues[k].getLocation()));
                     columnValues[k].markError();

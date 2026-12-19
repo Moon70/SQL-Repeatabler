@@ -23,6 +23,7 @@ import lunartools.sqlrepeatabler.core.SqlRepeatablerModel;
 import lunartools.sqlrepeatabler.core.model.SqlBlock;
 import lunartools.sqlrepeatabler.infrastructure.config.CheckboxSettings;
 import lunartools.sqlrepeatabler.infrastructure.config.ProcessingOrder;
+import lunartools.sqlrepeatabler.infrastructure.config.SaveFolderOption;
 
 public class ActionFactory {
 	private SqlRepeatablerController controller;
@@ -79,6 +80,22 @@ public class ActionFactory {
 			@Override
 			public void actionPerformed(ActionEvent e) {
 				controller.openAboutDialogue();
+			}
+		};
+	}
+
+	public Action createLastOpenFolderRadioButtonAction() {
+		return new AbstractAction(SaveFolderOption.LAST_OPEN.getLabel()) {
+			@Override public void actionPerformed(ActionEvent e) {
+				controller.getModel().setSaveFolderOption(SaveFolderOption.LAST_OPEN);
+			}
+		};
+	}
+
+	public Action createLastSaveFolderRadioButtonAction() {
+		return new AbstractAction(SaveFolderOption.LAST_SAVE.getLabel()) {
+			@Override public void actionPerformed(ActionEvent e) {
+				controller.getModel().setSaveFolderOption(SaveFolderOption.LAST_SAVE);
 			}
 		};
 	}

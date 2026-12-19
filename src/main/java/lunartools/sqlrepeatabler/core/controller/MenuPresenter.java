@@ -9,6 +9,7 @@ import lunartools.sqlrepeatabler.common.util.ThemeManager;
 import lunartools.sqlrepeatabler.common.view.MenuView;
 import lunartools.sqlrepeatabler.core.SqlRepeatablerModel;
 import lunartools.sqlrepeatabler.infrastructure.config.ProcessingOrder;
+import lunartools.sqlrepeatabler.infrastructure.config.SaveFolderOption;
 import lunartools.sqlrepeatabler.infrastructure.config.Settings;
 
 public class MenuPresenter {
@@ -46,6 +47,10 @@ public class MenuPresenter {
 
 	private void updateMenuItemSelections() {
 		Settings settings=Settings.getInstance();
+		SaveFolderOption saveFolder=settings.getSaveFolderOption();
+		menuView.getRadioButtonLastOpenFolder().setSelected(saveFolder==SaveFolderOption.LAST_OPEN);
+		menuView.getRadioButtonLastSaveFolder().setSelected(saveFolder==SaveFolderOption.LAST_SAVE);
+
 		ProcessingOrder processingOrder=settings.getProcessingOrder();
 		menuView.getRadioButtonProcessAlphabetically().setSelected(processingOrder==ProcessingOrder.ALPHABETICALLY);
 		menuView.getRadioButtonProcessAsAdded().setSelected(processingOrder==ProcessingOrder.ASADDED);

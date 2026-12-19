@@ -14,6 +14,7 @@ import lunartools.sqlrepeatabler.common.util.Dialogs;
 import lunartools.sqlrepeatabler.common.util.SqlFileFilter;
 import lunartools.sqlrepeatabler.core.SqlRepeatablerModel;
 import lunartools.sqlrepeatabler.core.controller.FileController;
+import lunartools.sqlrepeatabler.infrastructure.config.SaveFolderOption;
 import lunartools.sqlrepeatabler.infrastructure.config.Settings;
 
 class SaveAsAction extends AbstractAction {
@@ -43,10 +44,19 @@ class SaveAsAction extends AbstractAction {
 		fileChooser.addChoosableFileFilter(new SqlFileFilter());
 		File file=null;
 
-		ArrayList<File> inputFiles=model.getSqlInputFiles();
-		if(inputFiles.size()>0) {
-			file=inputFiles.get(0).getParentFile();
-			fileChooser.setCurrentDirectory(file.getAbsoluteFile());
+		SaveFolderOption saveFolderOption=Settings.getInstance().getSaveFolderOption();
+		if(saveFolderOption==SaveFolderOption.LAST_OPEN) {
+			ArrayList<File> inputFiles=model.getSqlInputFiles();
+			if(inputFiles.size()>0) {
+				file=inputFiles.get(0).getParentFile();
+				fileChooser.setCurrentDirectory(file.getAbsoluteFile());
+			}
+		}else if(saveFolderOption==SaveFolderOption.LAST_SAVE) {
+			String folder=Settings.getInstance().getString(Settings.FILE_SAVEFOLDER);
+			if(folder!=null) {
+				file=new File(folder);
+				fileChooser.setCurrentDirectory(file);
+			}
 		}
 
 		fileChooser.setDialogTitle("Select file to save");

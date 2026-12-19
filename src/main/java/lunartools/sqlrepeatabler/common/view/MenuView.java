@@ -25,6 +25,9 @@ public class MenuView {
 	private JMenuItem menuFileItemExitProgram;
 
 	private JMenu menuPreferences;
+	private JMenu menuSaveAsFolder;
+	private JRadioButtonMenuItem radioButtonLastOpenFolder;
+	private JRadioButtonMenuItem radioButtonLastSaveFolder;
 	private JMenu menuProcessFiles;
 	private JRadioButtonMenuItem radioButtonProcessAsAdded;
 	private JRadioButtonMenuItem radioButtonProcessByCreationDate;
@@ -82,10 +85,23 @@ public class MenuView {
 	private JMenu createPreferencesMenu(){
 		menuPreferences=new JMenu("Preferences");
 
-		menuProcessFiles=new JMenu("File processing order-");
+		menuSaveAsFolder=new JMenu("'Save As' folder");
+		menuPreferences.add(menuSaveAsFolder);
+		ButtonGroup buttonGroup = new ButtonGroup();
+
+		radioButtonLastOpenFolder=new JRadioButtonMenuItem(actionFactory.createLastOpenFolderRadioButtonAction());
+		menuSaveAsFolder.add(radioButtonLastOpenFolder);
+		buttonGroup.add(radioButtonLastOpenFolder);
+
+		radioButtonLastSaveFolder=new JRadioButtonMenuItem(actionFactory.createLastSaveFolderRadioButtonAction());
+		menuSaveAsFolder.add(radioButtonLastSaveFolder);
+		buttonGroup.add(radioButtonLastSaveFolder);
+		
+		
+		menuProcessFiles=new JMenu("File processing order");
 		menuPreferences.add(menuProcessFiles);
 		menuProcessFiles.setIcon(IconProvider.getFlatSvgIcon(Icons.SORT,menuProcessFiles));
-		ButtonGroup buttonGroup = new ButtonGroup();
+		buttonGroup = new ButtonGroup();
 
 		radioButtonProcessAsAdded=new JRadioButtonMenuItem(actionFactory.createAsAddedRadioButtonAction());
 		menuProcessFiles.add(radioButtonProcessAsAdded);
@@ -99,9 +115,11 @@ public class MenuView {
 		menuProcessFiles.add(radioButtonProcessAlphabetically);
 		buttonGroup.add(radioButtonProcessAlphabetically);
 
+
 		checkboxBackgroundColor=new JCheckBoxMenuItem(actionFactory.createBackgroundColorCheckboxAction());
 		menuPreferences.add(checkboxBackgroundColor);
 
+		
 		menuTheme=new JMenu("Theme");
 		menuPreferences.add(menuTheme);
 		buttonGroup = new ButtonGroup();
@@ -152,6 +170,14 @@ public class MenuView {
 
 	public JMenuItem getMenuFileItemReset() {
 		return menuFileItemReset;
+	}
+
+	public JRadioButtonMenuItem getRadioButtonLastOpenFolder() {
+		return radioButtonLastOpenFolder;
+	}
+
+	public JRadioButtonMenuItem getRadioButtonLastSaveFolder() {
+		return radioButtonLastSaveFolder;
 	}
 
 	public JRadioButtonMenuItem getRadioButtonProcessAsAdded() {
