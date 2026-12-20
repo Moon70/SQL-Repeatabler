@@ -35,7 +35,12 @@ public class DailyBackgroundProvider {
 			"SpiderApe",
 			"FishingApe",
 			"Larry Dotter",
-			"Steamtrain"
+			"Steamtrain",
+			"DNA",
+			"Granny",
+			"Hunchback",
+			"Witch",
+			"Poker"
 			));
 
 	public static Image getImage() {
