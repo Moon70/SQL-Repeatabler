@@ -103,7 +103,7 @@ public class SqlScript {
 				break;
 			}
 			if(sqlStringLine.size()==0) {
-				break;
+				//break;
 			}
 			if(sqlStringStatement.size()>0 && !sqlStringStatement.get(sqlStringStatement.size()-1).isWhiteSpace()) {
 				sqlStringStatement.add(SqlCharacter.SEPARATOR);
