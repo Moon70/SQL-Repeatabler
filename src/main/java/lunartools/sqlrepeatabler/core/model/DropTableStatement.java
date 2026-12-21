@@ -18,6 +18,7 @@ public class DropTableStatement implements Statement {
         sqlBlockStatement.add(SqlString.createSqlStringFromString("BEGIN"                                       ,Category.INSERTED));
         sqlBlockStatement.add(SqlString.createSqlStringFromString("    DROP TABLE %s;"                         ,Category.INSERTED,tableName.getFullName()));
         sqlBlockStatement.add(SqlString.createSqlStringFromString("END;"                                        ,Category.INSERTED));
+        sqlBlockStatement.add(SqlString.EMPTY_LINE);
 
         SqlCharacter sqlCharacter=tokenStatement.getFirstCharacter();
         sqlBlockStatement.setBackgroundColor(sqlCharacter.getBackgroundColor());
