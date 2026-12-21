@@ -125,7 +125,7 @@ public class StatementTokenizer {
 			return null;
 		}
 		SqlString sqlString=new SqlString(charactersOfStatement);
-		int p=sqlString.toString().toUpperCase().indexOf(s.toUpperCase());
+		int p=sqlString.toString().toLowerCase().indexOf(s.toLowerCase());
 		if(p==-1) {
 			sqlString.markError();
 			throw new SqlParserException(String.format("Clause '%s' not found", s),charactersOfStatement.get(0).getLocation());

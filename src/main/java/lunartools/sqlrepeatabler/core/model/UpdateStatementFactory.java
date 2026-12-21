@@ -20,7 +20,7 @@ public class UpdateStatementFactory extends StatementFactory{
 		tokenStatement=tokenStatement.toUpperCase();
 
 		TableName tableName=TableName.createInstanceByConsuming(statementTokenizer);
-		logger.debug("Table: "+tableName.toString());
+		logger.debug(tableName.toString());
 
 		if(!statementTokenizer.consumeCommandIgnoreCaseAndSpace("SET")) {
 			try {
