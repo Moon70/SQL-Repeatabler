@@ -78,8 +78,14 @@ public class SqlParser {
 						token.markError();
 						throw new SqlParserException("Unsupported content: "+token,token.getLocation());
 					}else {
-						statementTokenizer.markError();
-						throw new SqlParserException("Unsupported content: "+statementTokenizer,statementTokenizer.getLocation());
+					    statementTokenizer.stripWhiteSpaceRight();
+						if(statementTokenizer.size()==1 && statementTokenizer.charAt(0).getChar()==SqlCharacter.OPTIONAL_STATEMENT_SEPARATOR.getChar()) {
+	                        statementTokenizer.markIgnore();
+						    logger.info("Ignored an useless semicolon, "+statementTokenizer.getLocation());
+						}else {
+	                        statementTokenizer.markError();
+						    throw new SqlParserException("Unsupported content: "+statementTokenizer,statementTokenizer.getLocation());
+						}
 					}
 				}
 				statementTokenizer.stripWhiteSpaceLeft();
