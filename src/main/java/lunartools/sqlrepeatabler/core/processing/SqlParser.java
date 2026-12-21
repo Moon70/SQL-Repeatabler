@@ -8,6 +8,7 @@ import org.slf4j.LoggerFactory;
 import lunartools.sqlrepeatabler.common.service.BackgroundColorProvider;
 import lunartools.sqlrepeatabler.core.model.AlterTableStatementFactory;
 import lunartools.sqlrepeatabler.core.model.CreateTableStatementFactory;
+import lunartools.sqlrepeatabler.core.model.DropTableStatementFactory;
 import lunartools.sqlrepeatabler.core.model.GoBatchSeparatorFactory;
 import lunartools.sqlrepeatabler.core.model.InsertStatementFactory;
 import lunartools.sqlrepeatabler.core.model.MultiLineCommentStatementFactory;
@@ -38,6 +39,7 @@ public class SqlParser {
 		ArrayList<Statement> statements=new ArrayList<>();
 		sqlStatementFactories.add(new AlterTableStatementFactory());
 		sqlStatementFactories.add(new CreateTableStatementFactory());
+        sqlStatementFactories.add(new DropTableStatementFactory());
 		sqlStatementFactories.add(new GoBatchSeparatorFactory());
 		sqlStatementFactories.add(new InsertStatementFactory());
 		sqlStatementFactories.add(new MultiLineCommentStatementFactory());
