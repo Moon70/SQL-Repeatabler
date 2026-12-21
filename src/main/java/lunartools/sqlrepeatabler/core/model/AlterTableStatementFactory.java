@@ -24,7 +24,7 @@ public class AlterTableStatementFactory extends StatementFactory{
 		tokenStatement=tokenStatement.toUpperCase();
 
 		TableName tableName=TableName.createInstanceByConsuming(statementTokenizer);
-		logger.debug("Table: "+tableName.toString());
+		logger.debug(tableName.toString());
 
 		statementTokenizer.stripWhiteSpaceLeft();
 

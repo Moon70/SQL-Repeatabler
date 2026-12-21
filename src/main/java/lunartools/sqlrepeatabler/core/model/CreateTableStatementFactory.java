@@ -32,7 +32,7 @@ public class CreateTableStatementFactory extends StatementFactory{
 		tokenStatement=tokenStatement.toUpperCase();
 
 		TableName tableName=TableName.createInstanceByConsuming(statementTokenizer);
-		logger.debug("Table: "+tableName.toString());
+		logger.debug(tableName.toString());
 		Token tokenSchema=tableName.getSchemaNameWithoutDelimiter();
 		if(tableName.getSchemaNameWithoutDelimiter()!=null && !tableName.getSchemaNameWithoutDelimiter().toString().toLowerCase().equals("dbo")) {
 		    tableName.getSchemaName().markWarn();

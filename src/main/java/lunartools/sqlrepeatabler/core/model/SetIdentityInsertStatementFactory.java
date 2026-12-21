@@ -21,7 +21,7 @@ public class SetIdentityInsertStatementFactory extends StatementFactory{
 
 		TableName tableName=TableName.createInstanceByConsuming(statementTokenizer);
 		tableName.markIgnore();
-		logger.debug("Table: "+tableName);
+		logger.debug(tableName.toString());
 
 		statementTokenizer.stripWhiteSpaceRight();
 		if(statementTokenizer.charAt(statementTokenizer.size()-1).getChar()==';') {

@@ -26,7 +26,7 @@ public class InsertStatementFactory extends StatementFactory{
 		statementTokenizer.consumeCommandIgnoreCaseAndSpace("INTO");
 		
 		TableName tableName=TableName.createInstanceByConsuming(statementTokenizer);
-		logger.debug("Table: "+tableName.toString());
+		logger.debug(tableName.toString());
 
 		Token tokenColumnNames=statementTokenizer.nextToken('(',')');
 		tokenColumnNames.setCategory(Category.COLUMN);
